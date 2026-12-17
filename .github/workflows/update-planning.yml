@@ -3,7 +3,7 @@ name: Kerkplanning verversen
 on:
   workflow_dispatch:
   schedule:
-    - cron: '34 10,15 * * *'
+    - cron: '51 10,15 * * *'
       timezone: 'Europe/Amsterdam'
 
 permissions:
