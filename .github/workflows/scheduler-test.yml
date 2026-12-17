@@ -1,0 +1,14 @@
+name: Scheduler test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+      timezone: 'Europe/Amsterdam'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scheduler controleren
+        run: echo "De automatische scheduler werkt!"
