@@ -3,7 +3,7 @@ name: Kerkplanning verversen
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+   - cron: '12 */12 * * *'
 
 permissions:
   contents: write
