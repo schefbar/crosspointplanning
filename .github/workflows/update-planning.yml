@@ -1,29 +1,62 @@
 name: Kerkplanning verversen
+
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 12 * * *'
-      timezone: 'Europe/Amsterdam'
+    - cron: '0 10,15 * * *'
+
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kerkplanning-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Controleer Nederlandse tijd
+        id: tijd
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
+             [ "$(TZ=Europe/Amsterdam date +%H)" = "12" ]; then
+            echo "verversen=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verversen=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Haal actuele planning op
+        if: steps.tijd.outputs.verversen == 'true'
         run: python scripts/update_planning.py
+
       - name: Sla wijzigingen op
+        if: steps.tijd.outputs.verversen == 'true'
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add planning.json
+
           if ! git diff --cached --quiet; then
             git commit -m "Planning automatisch bijgewerkt"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Publiceer GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          echo "Planning gewijzigd. GitHub Pages moet opnieuw gepubliceerd worden."
