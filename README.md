@@ -15,3 +15,5 @@ De workflow draait daarna ongeveer ieder uur; GitHub kan geplande taken vertrage
 - De eerste screenshot bevat geen diensttijden. Agenda-items zijn daarom **hele-dag-afspraken**; pas dit aan wanneer tijden bekend zijn.
 - De originele Google Sheet wordt nooit gewijzigd.
 - Voor een nieuwe versie controleer je of de kolommen in de gepubliceerde CSV nog hetzelfde zijn.
+
+Automatische planning gecontroleerd.
