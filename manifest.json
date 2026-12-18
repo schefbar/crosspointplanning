@@ -1,0 +1,18 @@
+{
+  "name": "Crosspoint Rooster",
+  "short_name": "Crosspoint",
+  "description": "Dienstplanning van Crosspoint",
+  "start_url": "/crosspointplanning/",
+  "scope": "/crosspointplanning/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00c9a7",
+  "icons": [
+    {
+      "src": "app-icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
