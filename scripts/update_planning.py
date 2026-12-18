@@ -216,4 +216,10 @@ OUT.write_text(
         ensure_ascii=False,
         indent=2
     ) + '\n',
-    encoding='utf-
+    encoding='utf-8'
+)
+
+print(
+    f'{len(items)} diensten succesvol bijgewerkt',
+    flush=True
+)
